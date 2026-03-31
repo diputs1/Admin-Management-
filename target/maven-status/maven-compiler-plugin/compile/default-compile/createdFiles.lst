@@ -1,0 +1,16 @@
+com\portal\entity\Account.class
+com\portal\PortalApplication.class
+com\portal\service\AccountService.class
+com\portal\controller\AccountController.class
+com\portal\controller\GroupController.class
+com\portal\dto\GroupDTO.class
+com\portal\dto\AccountResponseDTO$AccountResponseDTOBuilder.class
+com\portal\entity\Group.class
+com\portal\service\GroupService.class
+com\portal\repository\GroupRepository.class
+com\portal\service\impl\GroupServiceImpl.class
+com\portal\dto\GroupDTO$GroupDTOBuilder.class
+com\portal\dto\AccountRequestDTO$AccountRequestDTOBuilder.class
+com\portal\dto\AccountRequestDTO.class
+com\portal\dto\AccountResponseDTO.class
+com\portal\repository\AccountRepository.class
