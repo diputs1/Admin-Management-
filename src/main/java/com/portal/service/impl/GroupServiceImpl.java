@@ -2,9 +2,11 @@ package com.portal.service.impl;
 
 import com.portal.dto.GroupDTO;
 import com.portal.entity.Group;
+import com.portal.exception.AppException;
+import com.portal.exception.ErrorCode;
 import com.portal.repository.GroupRepository;
 import com.portal.service.GroupService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,10 +15,10 @@ import java.util.stream.Collectors;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class GroupServiceImpl implements GroupService {
 
-    @Autowired
-    private GroupRepository groupRepo;
+    private final GroupRepository groupRepo;
 
     @Override
     public List<GroupDTO> getAllGroups() {
@@ -28,7 +30,7 @@ public class GroupServiceImpl implements GroupService {
     @Override
     public GroupDTO createGroup(GroupDTO groupDTO) {
         if (groupRepo.existsByName(groupDTO.getName())) {
-            throw new RuntimeException("Group name already exists!");
+            throw new AppException(ErrorCode.NAME_ALREADY_EXISTS);
         }
         Group group = new Group();
         group.setName(groupDTO.getName());
@@ -38,14 +40,14 @@ public class GroupServiceImpl implements GroupService {
     @Override
     public GroupDTO updateGroup(Integer id, GroupDTO groupDTO) {
         Group group = groupRepo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Group not found!"));
+                .orElseThrow(() -> new AppException(ErrorCode.ENTITY_NOT_FOUND));
         group.setName(groupDTO.getName());
         return toDTO(groupRepo.save(group));
     }
 
     @Override
     public void deleteGroup(Integer id) {
-        if (!groupRepo.existsById(id)) throw new RuntimeException("Group not found!");
+        if (!groupRepo.existsById(id)) throw new AppException(ErrorCode.ENTITY_NOT_FOUND);
         groupRepo.deleteById(id);
     }
 
